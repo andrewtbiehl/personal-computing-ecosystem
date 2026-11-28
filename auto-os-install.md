@@ -193,8 +193,6 @@ hardware and software being used for development are listed below.
       - *All options are functionally identical; if there is more than one, choose the
         left-most option for consistency.*
 3. On the provisioning computer, open a new shell session and run the following command.
-   This will trigger the automatic OS installation (on the target computer), wait until
-   the target computer restarts, and then run all post-installation setup steps.
    ```sh
    until grep --quiet "nixos" /tmp/dnsmasq.leases 2>/dev/null; do sleep 5; done \
      && until sshpass -p dummy-password ssh -o StrictHostKeyChecking=no \
@@ -213,7 +211,9 @@ hardware and software being used for development are listed below.
        --ssh-common-args='-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null' \
        ~/personal-computing-ecosystem/os-post-installation-setup.yaml
    ```
-   - *Once the post-installation setup has completed, the target computer will shut
+   - *This will trigger the automatic OS installation (on the target computer), wait
+     until the target computer restarts, and then run all post-installation setup steps.
+     Once the post-installation setup has completed, the target computer will shut
      down.*
 4. On the provisioning computer, shut down both the DHCP server and the HTTP server and
    then reset the adapter interface configuration via the following command.
