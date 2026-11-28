@@ -51,6 +51,5 @@ ansible-playbook \
 # interface configuration.
 kill "$DHCP_PID"
 kill "$HTTP_PID"
-source ~/personal-computing-ecosystem/provisioning.env
 rm /tmp/dnsmasq.leases
 ip address delete 192.168.1.1/24 dev "$ADAPTER_INTERFACE"
