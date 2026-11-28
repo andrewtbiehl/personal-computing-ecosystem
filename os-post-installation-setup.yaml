@@ -5,19 +5,6 @@
   vars:
     nix_version: "2.35.6"
   tasks:
-    - name: Clean up EFI boot entries
-      block:
-        - name: Determine "Linux Boot Manager" boot number(s)
-          ansible.builtin.shell:
-            cmd: efibootmgr | awk '/Linux Boot Manager/ {print substr($1, 5, 4)}'
-          register: boot_manager_bootnums
-          changed_when: false
-        - name: Remove "Linux Boot Manager" boot entries
-          ansible.builtin.command:
-            cmd: efibootmgr --delete-bootnum --bootnum {{ item }}
-          loop: "{{ boot_manager_bootnums.stdout_lines }}"
-          changed_when: true
-
     - name: Install software
       block:
         - name: Update package manager cache
@@ -78,6 +65,19 @@
           ansible.builtin.file:
             path: /tmp/nix-{{ nix_version }}-x86_64-linux
             state: absent
+
+    - name: Clean up EFI boot entries
+      block:
+        - name: Determine "Linux Boot Manager" boot number(s)
+          ansible.builtin.shell:
+            cmd: efibootmgr | awk '/Linux Boot Manager/ {print substr($1, 5, 4)}'
+          register: boot_manager_bootnums
+          changed_when: false
+        - name: Remove "Linux Boot Manager" boot entries
+          ansible.builtin.command:
+            cmd: efibootmgr --delete-bootnum --bootnum {{ item }}
+          loop: "{{ boot_manager_bootnums.stdout_lines }}"
+          changed_when: true
 
     - name: Purge OpenSSH server package
       ansible.builtin.apt:
