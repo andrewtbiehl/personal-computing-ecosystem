@@ -157,23 +157,31 @@ hardware and software being used for development are listed below.
          ip address show
          ```
          We hereafter refer to this name via the placeholder `<interface-name>`.
-      2. Run the following command to assign the static IP address `192.168.1.1` to the
+      2. Run the following command to add the adapter interface to a provisioning
+         environment data file.
+         ```sh
+         echo ADAPTER_INTERFACE=<interface-name> \
+           > ~/personal-computing-ecosystem/provisioning.env
+         ```
+      3. Run the following command to assign the static IP address `192.168.1.1` to the
          adapter interface.
          ```sh
-         sudo ip address add 192.168.1.1/24 dev <interface-name> \
-           && sudo ip link set dev <interface-name> up
+         source ~/personal-computing-ecosystem/provisioning.env \
+           && sudo ip address add 192.168.1.1/24 dev "$ADAPTER_INTERFACE" \
+           && sudo ip link set dev "$ADAPTER_INTERFACE" up
          ```
-      3. Start up the DHCP server via the following command.
+      4. Start up the DHCP server via the following command.
          ```sh
-         sudo dnsmasq \
-           --interface=<interface-name> \
-           --dhcp-boot=http://192.168.1.1:8000/preseed.txt \
-           --dhcp-range=192.168.1.2,192.168.1.2,2m \
-           --dhcp-option=6,192.168.1.1 \
-           --dhcp-leasefile=/tmp/dnsmasq.leases \
-           --no-hosts \
-           --port=0 \
-           --no-daemon
+         source ~/personal-computing-ecosystem/provisioning.env \
+           && sudo dnsmasq \
+             --interface="$ADAPTER_INTERFACE" \
+             --dhcp-boot=http://192.168.1.1:8000/preseed.txt \
+             --dhcp-range=192.168.1.2,192.168.1.2,2m \
+             --dhcp-option=6,192.168.1.1 \
+             --dhcp-leasefile=/tmp/dnsmasq.leases \
+             --no-hosts \
+             --port=0 \
+             --no-daemon
          ```
    4. Open a new shell session and start up an HTTP server that serves the contents of
       this repository via the following command.
@@ -219,8 +227,9 @@ hardware and software being used for development are listed below.
 3. On the provisioning computer, shut down both the DHCP server and the HTTP server and
    then reset the adapter interface configuration via the following command.
    ```sh
-   sudo rm /tmp/dnsmasq.leases \
-     && sudo ip address delete 192.168.1.1/24 dev <interface-name>
+   source ~/personal-computing-ecosystem/provisioning.env \
+     && sudo rm /tmp/dnsmasq.leases \
+     && sudo ip address delete 192.168.1.1/24 dev "$ADAPTER_INTERFACE"
    ```
 
 ## Notes
