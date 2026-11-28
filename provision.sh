@@ -38,7 +38,12 @@ until grep --quiet "nixos" /tmp/dnsmasq.leases 2>/dev/null; do sleep 5; done \
     --inventory 192.168.1.2, --user root \
     --private-key ~/personal-computing-ecosystem/provisioning-key \
     --ssh-common-args='-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null' \
-    ~/personal-computing-ecosystem/os-post-installation-setup.yaml
+    ~/personal-computing-ecosystem/os-post-installation-setup.yaml \
+  && ansible-playbook \
+    --inventory 192.168.1.2, --user root \
+    --private-key ~/personal-computing-ecosystem/provisioning-key \
+    --ssh-common-args='-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null' \
+    ~/personal-computing-ecosystem/os-post-installation-cleanup.yaml
 
 # Shut down both the DHCP server and the HTTP server and then reset the adapter
 # interface configuration.
