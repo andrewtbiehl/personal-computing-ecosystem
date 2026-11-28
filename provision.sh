@@ -47,7 +47,7 @@ until grep --quiet "debian" /tmp/dnsmasq.leases 2>/dev/null; do sleep 5; \
 until ssh -i ~/personal-computing-ecosystem/provisioning-key \
   -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
   -o ConnectTimeout=5 root@192.168.1.2 true 2>/dev/null; do sleep 5; done
-ansible-playbook \
+ROOT_PASSWORD="$ROOT_PASSWORD" USER_PASSWORD="$USER_PASSWORD" ansible-playbook \
   --inventory 192.168.1.2, --user root \
   --private-key ~/personal-computing-ecosystem/provisioning-key \
   --ssh-common-args='-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null' \

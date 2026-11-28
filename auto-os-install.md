@@ -162,6 +162,17 @@ hardware and software being used for development are listed below.
    ```sh
    ssh-keygen -t ed25519 -N "" -f ~/personal-computing-ecosystem/provisioning-key
    ```
+8. Choose a root and initial user password for the target computer. We hereafter
+   refer to these choices via the placeholders `<root-password>` and `<user-password>`,
+   respectively.
+9. Run the following command to add the root and initial user passwords to the
+   provisioning environment data file.
+   ```sh
+   cat << 'EOF' >> ~/personal-computing-ecosystem/provisioning.env
+   ROOT_PASSWORD='<root-password>'
+   USER_PASSWORD='<user-password>'
+   EOF
+   ```
 
 ### Installation steps
 
@@ -185,10 +196,3 @@ hardware and software being used for development are listed below.
       drive icons).
       - *All options are functionally identical; if there is more than one, choose the
         left-most option for consistency.*
-
-## Notes
-
-- ***SECURITY WARNING**: Both the root and new user passwords have been hard-coded as
-  'password'. This is a weak password choice. Moreover, it is obviously not a good
-  practice to use the same password as both the root and new user password. Both
-  practices should be avoided in any production setting.*

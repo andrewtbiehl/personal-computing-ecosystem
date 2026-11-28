@@ -35,13 +35,13 @@
     - name: Set root password
       ansible.builtin.user:
         name: root
-        password: "{{ 'password' | password_hash('sha512') }}"
+        password: "{{ lookup('env', 'ROOT_PASSWORD') | password_hash('sha512') }}"
 
     - name: Create initial user account
       ansible.builtin.user:
         name: andrew
         comment: Andrew
-        password: "{{ 'password' | password_hash('sha512') }}"
+        password: "{{ lookup('env', 'USER_PASSWORD') | password_hash('sha512') }}"
         groups: sudo
         shell: /bin/bash
 
