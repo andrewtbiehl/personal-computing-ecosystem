@@ -49,6 +49,7 @@ ansible-playbook \
 
 # Shut down both the DHCP server and the HTTP server and then reset the adapter
 # interface configuration.
+set +e
 kill "$DHCP_PID"
 kill "$HTTP_PID"
 rm /tmp/dnsmasq.leases
