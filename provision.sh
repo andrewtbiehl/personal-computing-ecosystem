@@ -5,6 +5,17 @@ source ~/personal-computing-ecosystem/provisioning.env
 ip address add 192.168.1.1/24 dev "$ADAPTER_INTERFACE"
 ip link set dev "$ADAPTER_INTERFACE" up
 
+# Shut down both the DHCP server and the HTTP server and then reset the adapter
+# interface configuration.
+cleanup() {
+  set +e
+  kill "$DHCP_PID"
+  kill "$HTTP_PID"
+  rm /tmp/dnsmasq.leases
+  ip address delete 192.168.1.1/24 dev "$ADAPTER_INTERFACE"
+}
+trap cleanup EXIT
+
 # Start up the DHCP server bound to the Ethernet adapter interface.
 dnsmasq \
   --interface="$ADAPTER_INTERFACE" \
@@ -46,11 +57,3 @@ ansible-playbook \
   --private-key ~/personal-computing-ecosystem/provisioning-key \
   --ssh-common-args='-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null' \
   ~/personal-computing-ecosystem/os-post-installation-cleanup.yaml
-
-# Shut down both the DHCP server and the HTTP server and then reset the adapter
-# interface configuration.
-set +e
-kill "$DHCP_PID"
-kill "$HTTP_PID"
-rm /tmp/dnsmasq.leases
-ip address delete 192.168.1.1/24 dev "$ADAPTER_INTERFACE"
