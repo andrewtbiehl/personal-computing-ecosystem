@@ -1,10 +1,10 @@
 # Assign the static IP address `192.168.1.1` to the Ethernet adapter interface.
 source ~/personal-computing-ecosystem/provisioning.env \
-  && sudo ip address add 192.168.1.1/24 dev "$ADAPTER_INTERFACE" \
-  && sudo ip link set dev "$ADAPTER_INTERFACE" up
+  && ip address add 192.168.1.1/24 dev "$ADAPTER_INTERFACE" \
+  && ip link set dev "$ADAPTER_INTERFACE" up
 
 # Start up the DHCP server bound to the Ethernet adapter interface.
-sudo dnsmasq \
+dnsmasq \
   --interface="$ADAPTER_INTERFACE" \
   --dhcp-boot=http://192.168.1.1:8000/preseed.txt \
   --dhcp-range=192.168.1.2,192.168.1.2,2m \
@@ -47,8 +47,8 @@ until grep --quiet "nixos" /tmp/dnsmasq.leases 2>/dev/null; do sleep 5; done \
 
 # Shut down both the DHCP server and the HTTP server and then reset the adapter
 # interface configuration.
-sudo kill "$DHCP_PID"
+kill "$DHCP_PID"
 kill "$HTTP_PID"
 source ~/personal-computing-ecosystem/provisioning.env \
-  && sudo rm /tmp/dnsmasq.leases \
-  && sudo ip address delete 192.168.1.1/24 dev "$ADAPTER_INTERFACE"
+  && rm /tmp/dnsmasq.leases \
+  && ip address delete 192.168.1.1/24 dev "$ADAPTER_INTERFACE"
