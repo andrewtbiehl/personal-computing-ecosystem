@@ -31,12 +31,12 @@ until grep --quiet "nixos" /tmp/dnsmasq.leases 2>/dev/null; do sleep 5; done \
     < ~/personal-computing-ecosystem/os-installation-setup.sh \
   && until grep --quiet "debian" /tmp/dnsmasq.leases 2>/dev/null; do sleep 5; \
     done \
-  && until sshpass -p dummy-password ssh -o StrictHostKeyChecking=no \
-    -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 root@192.168.1.2 true \
-    2>/dev/null; do sleep 5; done \
+  && until ssh -i ~/personal-computing-ecosystem/provisioning-key \
+    -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
+    -o ConnectTimeout=5 root@192.168.1.2 true 2>/dev/null; do sleep 5; done \
   && ansible-playbook \
     --inventory 192.168.1.2, --user root \
-    --extra-vars ansible_password=dummy-password \
+    --private-key ~/personal-computing-ecosystem/provisioning-key \
     --ssh-common-args='-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null' \
     ~/personal-computing-ecosystem/os-post-installation-setup.yaml
 

@@ -158,6 +158,10 @@ hardware and software being used for development are listed below.
         > ~/personal-computing-ecosystem/provisioning.env
       ```
    4. Disconnect the Ethernet adapter from the computer.
+7. Generate a dummy SSH key via the following command.
+   ```sh
+   ssh-keygen -t ed25519 -N "" -f ~/personal-computing-ecosystem/provisioning-key
+   ```
 
 ### Installation steps
 

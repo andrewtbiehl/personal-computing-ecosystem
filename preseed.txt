@@ -53,10 +53,12 @@ d-i debian-installer/allow_unauthenticated boolean true
 # This prevents missing repository errors while using the offline mirror.
 d-i apt-setup/services-select multiselect
 
-# Enable password-based remote root logins and install Python for Ansible.
+# Enable key-based remote root logins and install Python for Ansible.
 d-i pkgsel/include string openssh-server python3
-d-i preseed/late_command string in-target sed -i \
-    's/^#PermitRootLogin prohibit-password/PermitRootLogin yes/' /etc/ssh/sshd_config
+d-i preseed/late_command string \
+    mkdir -p -m 700 /target/root/.ssh; \
+    wget -O /target/root/.ssh/authorized_keys \
+      http://192.168.1.1:8000/provisioning-key.pub
 
 # Disable installation of additional software.
 d-i pkgsel/run_tasksel boolean false

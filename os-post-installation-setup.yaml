@@ -86,6 +86,11 @@
         purge: true
         autoremove: true
 
+    - name: Remove provisioning SSH key
+      ansible.builtin.file:
+        path: /root/.ssh
+        state: absent
+
     - name: Configure package manager repositories
       block:
         - name: Remove temporary package manager repositories
