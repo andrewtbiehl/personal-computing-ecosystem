@@ -143,34 +143,37 @@ hardware and software being used for development are listed below.
    - *The choice to use the Debian snapshot time of `20261122T022821Z` is due to the
      fact that this was the first snapshot available on the day after the release of
      Debian version 13.8.0.*
+6. Perform the following steps on the provisioning computer.
+   1. Connect one compatible Ethernet adapter to the computer.
+   2. Run the following command to determine the name assigned to the Ethernet adapter
+      interface.
+      ```sh
+      ip address show
+      ```
+      We hereafter refer to this name via the placeholder `<interface-name>`.
+   3. Run the following command to add the adapter interface to a provisioning
+      environment data file.
+      ```sh
+      echo ADAPTER_INTERFACE=<interface-name> \
+        > ~/personal-computing-ecosystem/provisioning.env
+      ```
+   4. Disconnect the Ethernet adapter from the computer.
 
 ### Installation steps
 
 1. Perform the following steps on the provisioning computer.
    1. Ensure the computer is disconnected from the internet.
-   2. Connect one compatible Ethernet adapter to the computer.
+   2. Connect the Ethernet adapter with the name `<interface-name>` to the computer.
    3. Open a new shell session to start up a DHCP server bound to the Ethernet adapter
       interface.
-      1. Run the following command to determine the name assigned to the adapter
-         interface.
-         ```sh
-         ip address show
-         ```
-         We hereafter refer to this name via the placeholder `<interface-name>`.
-      2. Run the following command to add the adapter interface to a provisioning
-         environment data file.
-         ```sh
-         echo ADAPTER_INTERFACE=<interface-name> \
-           > ~/personal-computing-ecosystem/provisioning.env
-         ```
-      3. Run the following command to assign the static IP address `192.168.1.1` to the
+      1. Run the following command to assign the static IP address `192.168.1.1` to the
          adapter interface.
          ```sh
          source ~/personal-computing-ecosystem/provisioning.env \
            && sudo ip address add 192.168.1.1/24 dev "$ADAPTER_INTERFACE" \
            && sudo ip link set dev "$ADAPTER_INTERFACE" up
          ```
-      4. Start up the DHCP server via the following command.
+      2. Start up the DHCP server via the following command.
          ```sh
          source ~/personal-computing-ecosystem/provisioning.env \
            && sudo dnsmasq \
