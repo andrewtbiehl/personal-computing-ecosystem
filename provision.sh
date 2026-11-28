@@ -42,8 +42,7 @@ until sshpass -p dummy-password ssh -o StrictHostKeyChecking=no \
 sshpass -p dummy-password ssh -o StrictHostKeyChecking=no \
   -o UserKnownHostsFile=/dev/null root@192.168.1.2 \
   < ~/personal-computing-ecosystem/os-installation-setup.sh
-until grep --quiet "debian" /tmp/dnsmasq.leases 2>/dev/null; do sleep 5; \
-  done
+until grep --quiet "debian" /tmp/dnsmasq.leases 2>/dev/null; do sleep 5; done
 until ssh -i ~/personal-computing-ecosystem/provisioning-key \
   -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
   -o ConnectTimeout=5 root@192.168.1.2 true 2>/dev/null; do sleep 5; done
