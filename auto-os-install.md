@@ -180,19 +180,7 @@ hardware and software being used for development are listed below.
       ```sh
       python3 -m http.server --directory ~/personal-computing-ecosystem
       ```
-2. Perform the following steps on the (initially powered off) target computer.
-   1. Follow [Apple's official directions](https://support.apple.com/en-us/102539) to
-      reset NVRAM and then power off the computer again.
-   2. Connect the target computer to the provisioning computer via the Ethernet cable
-      and adapters.
-   3. Insert the bootable thumb drive into the computer.
-   4. Press the power button while holding down the `option`/`alt` key to start up the
-      computer and enter the boot manager.
-   5. Select any of the external drive options labeled "EFI Boot" (represented by yellow
-      drive icons).
-      - *All options are functionally identical; if there is more than one, choose the
-        left-most option for consistency.*
-3. On the provisioning computer, open a new shell session and run the following command.
+2. On the provisioning computer, open a new shell session and run the following command.
    ```sh
    until grep --quiet "nixos" /tmp/dnsmasq.leases 2>/dev/null; do sleep 5; done \
      && until sshpass -p dummy-password ssh -o StrictHostKeyChecking=no \
@@ -211,10 +199,22 @@ hardware and software being used for development are listed below.
        --ssh-common-args='-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null' \
        ~/personal-computing-ecosystem/os-post-installation-setup.yaml
    ```
-   - *This will trigger the automatic OS installation (on the target computer), wait
-     until the target computer restarts, and then run all post-installation setup steps.
-     Once the post-installation setup has completed, the target computer will shut
-     down.*
+   - *This will prepare the provisioning computer to trigger the automatic OS
+     installation (on the target computer), wait until the target computer restarts, and
+     then run all post-installation setup steps. Once the post-installation setup has
+     completed, the target computer will shut down.*
+3. Perform the following steps on the (initially powered off) target computer.
+   1. Follow [Apple's official directions](https://support.apple.com/en-us/102539) to
+      reset NVRAM and then power off the computer again.
+   2. Connect the target computer to the provisioning computer via the Ethernet cable
+      and adapters.
+   3. Insert the bootable thumb drive into the computer.
+   4. Press the power button while holding down the `option`/`alt` key to start up the
+      computer and enter the boot manager.
+   5. Select any of the external drive options labeled "EFI Boot" (represented by yellow
+      drive icons).
+      - *All options are functionally identical; if there is more than one, choose the
+        left-most option for consistency.*
 4. On the provisioning computer, shut down both the DHCP server and the HTTP server and
    then reset the adapter interface configuration via the following command.
    ```sh
