@@ -144,20 +144,19 @@ hardware and software being used for development are listed below.
      fact that this was the first snapshot available on the day after the release of
      Debian version 13.8.0.*
 6. Perform the following steps on the provisioning computer.
-   1. Connect one compatible Ethernet adapter to the computer.
-   2. Run the following command to determine the name assigned to the Ethernet adapter
-      interface.
+   1. Connect one compatible Ethernet adapter to the computer, run the following command
+      to determine the name assigned to the Ethernet adapter interface, and then
+      disconnect the Ethernet adapter from the computer.
       ```sh
       ip address show
       ```
       We hereafter refer to this name via the placeholder `<interface-name>`.
-   3. Run the following command to add the adapter interface to a provisioning
+   2. Run the following command to add the adapter interface to a provisioning
       environment data file.
       ```sh
       echo ADAPTER_INTERFACE=<interface-name> \
         > ~/personal-computing-ecosystem/provisioning.env
       ```
-   4. Disconnect the Ethernet adapter from the computer.
 7. Generate a dummy SSH key via the following command.
    ```sh
    ssh-keygen -t ed25519 -N "" -f ~/personal-computing-ecosystem/provisioning-key
