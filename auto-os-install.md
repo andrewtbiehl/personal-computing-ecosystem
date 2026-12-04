@@ -143,20 +143,13 @@ hardware and software being used for development are listed below.
    - *The choice to use the Debian snapshot time of `20261122T022821Z` is due to the
      fact that this was the first snapshot available on the day after the release of
      Debian version 13.8.0.*
-6. Perform the following steps on the provisioning computer.
-   1. Connect one compatible Ethernet adapter to the computer, run the following command
-      to determine the name assigned to the Ethernet adapter interface, and then
-      disconnect the Ethernet adapter from the computer.
-      ```sh
-      ip address show
-      ```
-      We hereafter refer to this name via the placeholder `<interface-name>`.
-   2. Run the following command to add the adapter interface to a provisioning
-      environment data file.
-      ```sh
-      echo ADAPTER_INTERFACE=<interface-name> \
-        > ~/personal-computing-ecosystem/provisioning.env
-      ```
+6. Connect one compatible Ethernet adapter to the provisioning computer, run the
+   following command to determine the name assigned to the Ethernet adapter interface,
+   and then disconnect the Ethernet adapter from the computer.
+   ```sh
+   ip address show
+   ```
+   We hereafter refer to this name via the placeholder `<interface-name>`.
 7. Generate a dummy SSH key via the following command.
    ```sh
    ssh-keygen -t ed25519 -N "" -f ~/personal-computing-ecosystem/provisioning-key
@@ -164,10 +157,11 @@ hardware and software being used for development are listed below.
 8. Choose a root and initial user password for the target computer. We hereafter
    refer to these choices via the placeholders `<root-password>` and `<user-password>`,
    respectively.
-9. Run the following command to add the root and initial user passwords to the
-   provisioning environment data file.
+9. Run the following command to add the the adapter interface and root and initial user
+   passwords to a provisioning environment data file.
    ```sh
-   cat << 'EOF' >> ~/personal-computing-ecosystem/provisioning.env
+   cat << 'EOF' > ~/personal-computing-ecosystem/provisioning.env
+   ADAPTER_INTERFACE=<interface-name>
    ROOT_PASSWORD='<root-password>'
    USER_PASSWORD='<user-password>'
    EOF
