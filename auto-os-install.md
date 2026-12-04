@@ -35,13 +35,32 @@ hardware and software being used for development are listed below.
    - *This may or may not require "bootstrapping" the state of the provisioning computer
      via an earlier version of this procedure.*
 2. Clone this repository to the home directory on the provisioning computer.
-3. Build the live OS disk image on the provisioning computer via the following command.
+3. Connect one compatible Ethernet adapter to the provisioning computer, run the
+   following command to determine the name assigned to the Ethernet adapter interface,
+   and then disconnect the Ethernet adapter from the computer.
+   ```sh
+   ip address show
+   ```
+   We hereafter refer to this name via the placeholder `<interface-name>`.
+4. Choose a root and initial user password for the target computer. We hereafter
+   refer to these choices via the placeholders `<root-password>` and `<user-password>`,
+   respectively.
+5. Run the following command to add the the adapter interface and root and initial user
+   passwords to a provisioning environment data file.
+   ```sh
+   cat << 'EOF' > ~/personal-computing-ecosystem/provisioning.env
+   ADAPTER_INTERFACE=<interface-name>
+   ROOT_PASSWORD='<root-password>'
+   USER_PASSWORD='<user-password>'
+   EOF
+   ```
+6. Build the live OS disk image on the provisioning computer via the following command.
    ```sh
    nix build ~/personal-computing-ecosystem/auto-exec-os \
      --extra-experimental-features "nix-command flakes"
    ```
    - *The disk image will now be located at `~/result/iso/`.*
-4. Use the provisioning computer to write the live OS disk image onto the thumb drive.
+7. Use the provisioning computer to write the live OS disk image onto the thumb drive.
    1. Open the GNOME Disks application.
    2. Connect the thumb drive and select it inside GNOME Disks.
    3. Click "Drive Options" ("&#8942;" icon) and then click "Restore Disk Image...".
@@ -49,7 +68,11 @@ hardware and software being used for development are listed below.
       and click "Restore".
    5. Click "Power off this disk" ("&#9211;" icon).
    6. Remove the thumb drive.
-5. Set up a local software repository for offline "netboot" installation.
+8. Generate a dummy SSH key via the following command.
+   ```sh
+   ssh-keygen -t ed25519 -N "" -f ~/personal-computing-ecosystem/provisioning-key
+   ```
+9. Set up a local software repository for offline "netboot" installation.
    1. Download the target OS netboot installer kernel and initial ramdisk, as well as
       the Nix compressed archive, via the following command.
       ```sh
@@ -143,29 +166,6 @@ hardware and software being used for development are listed below.
    - *The choice to use the Debian snapshot time of `20261122T022821Z` is due to the
      fact that this was the first snapshot available on the day after the release of
      Debian version 13.8.0.*
-6. Connect one compatible Ethernet adapter to the provisioning computer, run the
-   following command to determine the name assigned to the Ethernet adapter interface,
-   and then disconnect the Ethernet adapter from the computer.
-   ```sh
-   ip address show
-   ```
-   We hereafter refer to this name via the placeholder `<interface-name>`.
-7. Generate a dummy SSH key via the following command.
-   ```sh
-   ssh-keygen -t ed25519 -N "" -f ~/personal-computing-ecosystem/provisioning-key
-   ```
-8. Choose a root and initial user password for the target computer. We hereafter
-   refer to these choices via the placeholders `<root-password>` and `<user-password>`,
-   respectively.
-9. Run the following command to add the the adapter interface and root and initial user
-   passwords to a provisioning environment data file.
-   ```sh
-   cat << 'EOF' > ~/personal-computing-ecosystem/provisioning.env
-   ADAPTER_INTERFACE=<interface-name>
-   ROOT_PASSWORD='<root-password>'
-   USER_PASSWORD='<user-password>'
-   EOF
-   ```
 
 ### Installation steps
 
