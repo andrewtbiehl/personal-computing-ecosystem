@@ -34,153 +34,156 @@ hardware and software being used for development are listed below.
    of this procedure.
    - *This may or may not require "bootstrapping" the state of the provisioning computer
      via an earlier version of this procedure.*
-2. Clone this repository to the home directory on the provisioning computer.
-3. Connect the thumb drive to the provisioning computer, run the following command to
-   determine its device identifier, and then disconnect the thumb drive from the
-   computer.
-   ```sh
-   lsblk --nodeps --output ID-LINK,SIZE,TRAN
-   ```
-   We hereafter refer to this identifier via the placeholder `<thumb-drive-id>`.
-4. Connect one compatible Ethernet adapter to the provisioning computer, run the
-   following command to determine the name assigned to the Ethernet adapter interface,
-   and then disconnect the Ethernet adapter from the computer.
-   ```sh
-   ip address show
-   ```
-   We hereafter refer to this name via the placeholder `<interface-name>`.
-5. Choose a root and initial user password for the target computer. We hereafter
-   refer to these choices via the placeholders `<root-password>` and `<user-password>`,
-   respectively.
-6. Run the following command to add the thumb drive identifier, adapter interface, and
-   root and initial user passwords to a provisioning environment data file.
-   ```sh
-   cat << 'EOF' > ~/personal-computing-ecosystem/provisioning.env
-   THUMB_DRIVE_ID=<thumb-drive-id>
-   ADAPTER_INTERFACE=<interface-name>
-   ROOT_PASSWORD='<root-password>'
-   USER_PASSWORD='<user-password>'
-   EOF
-   ```
-7. Build the live OS disk image on the provisioning computer via the following command.
-   ```sh
-   nix build ~/personal-computing-ecosystem/auto-exec-os \
-       --extra-experimental-features "nix-command flakes" --no-link --print-out-paths \
-     | xargs --replace={} cp --no-preserve=mode {}/iso/auto-exec-os.iso \
-       ~/personal-computing-ecosystem/
-   ```
-   - *The disk image will now be located at
-     `~/personal-computing-ecosystem/auto-exec-os.iso`.*
-8. Use the provisioning computer to write the live OS disk image onto the thumb drive.
-   1. Connect the thumb drive to the provisioning computer.
-   2. Unmount any auto-mounted partitions on the thumb drive, write the live OS disk
-      image to the drive, and then digitally eject the drive, via the following command.
+2. Perform the following steps on the provisioning computer.
+   1. Clone this repository to the home directory.
+   2. Connect the thumb drive, run the following command to determine its device
+      identifier, and then disconnect the thumb drive.
       ```sh
-      (source ~/personal-computing-ecosystem/provisioning.env \
-        && { sudo umount /dev/disk/by-id/"${THUMB_DRIVE_ID:?}"* 2>/dev/null || true; } \
-        && sudo dd if=$HOME/personal-computing-ecosystem/auto-exec-os.iso \
-          of=/dev/disk/by-id/"${THUMB_DRIVE_ID:?}" bs=4M conv=fsync \
-        && sudo eject /dev/disk/by-id/"${THUMB_DRIVE_ID:?}")
+      lsblk --nodeps --output ID-LINK,SIZE,TRAN
       ```
-   3. Remove the thumb drive.
-9. Generate a dummy SSH key via the following command.
-   ```sh
-   ssh-keygen -t ed25519 -N "" -f ~/personal-computing-ecosystem/provisioning-key
-   ```
-10. Set up a local software repository for offline "netboot" installation.
-    1. Download the target OS netboot installer kernel and initial ramdisk, as well as
-       the Nix compressed archive, via the following command.
-       ```sh
-       wget --directory-prefix=$HOME/personal-computing-ecosystem/ \
-         https://snapshot.debian.org/archive/debian/20261122T022821Z/dists/trixie/main/installer-amd64/20250803+deb13u8/images/netboot/debian-installer/amd64/linux \
-         https://snapshot.debian.org/archive/debian/20261122T022821Z/dists/trixie/main/installer-amd64/20250803+deb13u8/images/netboot/debian-installer/amd64/initrd.gz \
-         https://releases.nixos.org/nix/nix-2.35.6/nix-2.35.6-x86_64-linux.tar.xz
-       ```
-    2. Create some directories for the repository via the following command.
-       ```sh
-       (cd ~/personal-computing-ecosystem \
-         && mkdir --parents ./debian-repo/pool/main \
-           ./debian-repo/pool/netboot-udebs \
-           ./debian-repo/dists/trixie/main/binary-amd64 \
-           ./debian-repo/dists/trixie/main/debian-installer/binary-amd64)
-       ```
-    3. Download all packages from the manifest to the repository by repeatedly running
-       the following pair of commands, as necessary.
-       - Compare the expected and actual count of packages downloaded so far via the
+      We hereafter refer to this identifier via the placeholder `<thumb-drive-id>`.
+   3. Connect one compatible Ethernet adapter, run the following command to determine
+      the name assigned to the Ethernet adapter interface, and then disconnect the
+      Ethernet adapter.
+      ```sh
+      ip address show
+      ```
+      We hereafter refer to this name via the placeholder `<interface-name>`.
+   4. Choose a root and initial user password for the target computer. We hereafter
+      refer to these choices via the placeholders `<root-password>` and
+      `<user-password>`, respectively.
+   5. Run the following command to add the thumb drive identifier, adapter interface,
+      and root and initial user passwords to a provisioning environment data file.
+      ```sh
+      cat << 'EOF' > ~/personal-computing-ecosystem/provisioning.env
+      THUMB_DRIVE_ID=<thumb-drive-id>
+      ADAPTER_INTERFACE=<interface-name>
+      ROOT_PASSWORD='<root-password>'
+      USER_PASSWORD='<user-password>'
+      EOF
+      ```
+   6. Build the live OS disk image via the following command.
+      ```sh
+      nix build ~/personal-computing-ecosystem/auto-exec-os \
+          --extra-experimental-features "nix-command flakes" --no-link \
+          --print-out-paths \
+        | xargs --replace={} cp --no-preserve=mode {}/iso/auto-exec-os.iso \
+          ~/personal-computing-ecosystem/
+      ```
+      - *The disk image will now be located at
+        `~/personal-computing-ecosystem/auto-exec-os.iso`.*
+   7. Write the live OS disk image onto the thumb drive.
+      1. Connect the thumb drive.
+      2. Unmount any auto-mounted partitions on the thumb drive, write the live OS disk
+         image to the drive, and then digitally eject the drive, via the following
+         command.
+         ```sh
+         (source ~/personal-computing-ecosystem/provisioning.env \
+           && { sudo umount /dev/disk/by-id/"${THUMB_DRIVE_ID:?}"* 2>/dev/null || true; } \
+           && sudo dd if=$HOME/personal-computing-ecosystem/auto-exec-os.iso \
+             of=/dev/disk/by-id/"${THUMB_DRIVE_ID:?}" bs=4M conv=fsync \
+           && sudo eject /dev/disk/by-id/"${THUMB_DRIVE_ID:?}")
+         ```
+      3. Remove the thumb drive.
+   8. Generate a dummy SSH key via the following command.
+      ```sh
+      ssh-keygen -t ed25519 -N "" -f ~/personal-computing-ecosystem/provisioning-key
+      ```
+   9. Set up a local software repository for offline "netboot" installation.
+      1. Download the target OS netboot installer kernel and initial ramdisk, as well as
+         the Nix compressed archive, via the following command.
+         ```sh
+         wget --directory-prefix=$HOME/personal-computing-ecosystem/ \
+           https://snapshot.debian.org/archive/debian/20261122T022821Z/dists/trixie/main/installer-amd64/20250803+deb13u8/images/netboot/debian-installer/amd64/linux \
+           https://snapshot.debian.org/archive/debian/20261122T022821Z/dists/trixie/main/installer-amd64/20250803+deb13u8/images/netboot/debian-installer/amd64/initrd.gz \
+           https://releases.nixos.org/nix/nix-2.35.6/nix-2.35.6-x86_64-linux.tar.xz
+         ```
+      2. Create some directories for the repository via the following command.
+         ```sh
+         (cd ~/personal-computing-ecosystem \
+           && mkdir --parents ./debian-repo/pool/main \
+             ./debian-repo/pool/netboot-udebs \
+             ./debian-repo/dists/trixie/main/binary-amd64 \
+             ./debian-repo/dists/trixie/main/debian-installer/binary-amd64)
+         ```
+      3. Download all packages from the manifest to the repository by repeatedly running
+         the following pair of commands, as necessary.
+         - Compare the expected and actual count of packages downloaded so far via the
+           following command.
+           ```sh
+           echo "Expected downloads count: $(wc --lines \
+               < ~/personal-computing-ecosystem/packages.txt)" \
+             && echo "Actual downloads count: $(find \
+                 ~/personal-computing-ecosystem/debian-repo/pool/main/ -maxdepth 1 \
+                 \( -name "*.deb" -o -name "*.udeb" \) -printf '.' \
+               | wc --bytes)"
+           ```
+         - Idempotently attempt to download all packages via the following command.
+           ```sh
+           wget --output-document=- \
+               https://snapshot.debian.org/archive/debian/20261122T022821Z/dists/trixie/main/binary-amd64/Packages.gz \
+               https://snapshot.debian.org/archive/debian/20261122T022821Z/dists/trixie/main/debian-installer/binary-amd64/Packages.gz \
+               https://snapshot.debian.org/archive/debian/20261122T022821Z/dists/trixie/non-free/binary-amd64/Packages.gz \
+             | zgrep --extended-regexp "^(Package|Filename):" \
+             | awk '
+               /^Package:/ { pkg=$2 }
+               /^Filename:/ { url[pkg] = "https://snapshot.debian.org/archive/debian/20261122T022821Z/" $2 }
+               END {
+                 while ((getline < "'$HOME'/personal-computing-ecosystem/packages.txt") > 0)
+                   if ($1 in url) print url[$1]
+               }' \
+             | xargs --max-chars=1000000 wget --no-clobber \
+               --directory-prefix=$HOME/personal-computing-ecosystem/debian-repo/pool/main
+           ```
+      4. Move all micro packages to a separate directory in the repository, via the
          following command.
          ```sh
-         echo "Expected downloads count: $(wc --lines \
-             < ~/personal-computing-ecosystem/packages.txt)" \
-           && echo "Actual downloads count: $(find \
-               ~/personal-computing-ecosystem/debian-repo/pool/main/ -maxdepth 1 \
-               \( -name "*.deb" -o -name "*.udeb" \) -printf '.' \
-             | wc --bytes)"
+         mv ~/personal-computing-ecosystem/debian-repo/pool/main/*.udeb \
+           ~/personal-computing-ecosystem/debian-repo/pool/netboot-udebs/
          ```
-       - Idempotently attempt to download all packages via the following command.
+      5. Update the repository metadata to register the new packages, via the following
+         command.
          ```sh
-         wget --output-document=- \
-             https://snapshot.debian.org/archive/debian/20261122T022821Z/dists/trixie/main/binary-amd64/Packages.gz \
-             https://snapshot.debian.org/archive/debian/20261122T022821Z/dists/trixie/main/debian-installer/binary-amd64/Packages.gz \
-             https://snapshot.debian.org/archive/debian/20261122T022821Z/dists/trixie/non-free/binary-amd64/Packages.gz \
-           | zgrep --extended-regexp "^(Package|Filename):" \
-           | awk '
-             /^Package:/ { pkg=$2 }
-             /^Filename:/ { url[pkg] = "https://snapshot.debian.org/archive/debian/20261122T022821Z/" $2 }
-             END {
-               while ((getline < "'$HOME'/personal-computing-ecosystem/packages.txt") > 0)
-                 if ($1 in url) print url[$1]
-             }' \
-           | xargs --max-chars=1000000 wget --no-clobber \
-             --directory-prefix=$HOME/personal-computing-ecosystem/debian-repo/pool/main
+         (cd ~/personal-computing-ecosystem/debian-repo \
+             && apt-ftparchive packages pool/main \
+             > dists/trixie/main/binary-amd64/Packages \
+             && apt-ftparchive packages pool/netboot-udebs \
+             > dists/trixie/main/debian-installer/binary-amd64/Packages) \
+           && gzip --no-name --keep --force \
+               ~/personal-computing-ecosystem/debian-repo/dists/trixie/main/binary-amd64/Packages \
+               ~/personal-computing-ecosystem/debian-repo/dists/trixie/main/debian-installer/binary-amd64/Packages \
+           && printf "Component: main\nArchitecture: amd64\n" \
+             > ~/personal-computing-ecosystem/debian-repo/dists/trixie/main/binary-amd64/Release \
+           && printf "Component: main\nArchitecture: amd64\n" \
+             > ~/personal-computing-ecosystem/debian-repo/dists/trixie/main/debian-installer/binary-amd64/Release \
+           && (cd ~/personal-computing-ecosystem/debian-repo/dists/trixie \
+             && apt-ftparchive \
+               --config-file ~/personal-computing-ecosystem/release.conf \
+               release . > Release)
          ```
-    4. Move all micro packages to a separate directory in the repository, via the
-       following command.
-       ```sh
-       mv ~/personal-computing-ecosystem/debian-repo/pool/main/*.udeb \
-         ~/personal-computing-ecosystem/debian-repo/pool/netboot-udebs/
-       ```
-    5. Update the repository metadata to register the new packages, via the following
-       command.
-       ```sh
-       (cd ~/personal-computing-ecosystem/debian-repo \
-           && apt-ftparchive packages pool/main \
-           > dists/trixie/main/binary-amd64/Packages \
-           && apt-ftparchive packages pool/netboot-udebs \
-           > dists/trixie/main/debian-installer/binary-amd64/Packages) \
-         && gzip --no-name --keep --force \
-             ~/personal-computing-ecosystem/debian-repo/dists/trixie/main/binary-amd64/Packages \
-             ~/personal-computing-ecosystem/debian-repo/dists/trixie/main/debian-installer/binary-amd64/Packages \
-         && printf "Component: main\nArchitecture: amd64\n" \
-           > ~/personal-computing-ecosystem/debian-repo/dists/trixie/main/binary-amd64/Release \
-         && printf "Component: main\nArchitecture: amd64\n" \
-           > ~/personal-computing-ecosystem/debian-repo/dists/trixie/main/debian-installer/binary-amd64/Release \
-         && (cd ~/personal-computing-ecosystem/debian-repo/dists/trixie \
-           && apt-ftparchive \
-             --config-file ~/personal-computing-ecosystem/release.conf \
-             release . > Release)
-       ```
-    6. Generate a dummy signing key and sign the repository metadata, via the following
-       command.
-       ```sh
-       mkdir --mode=700 ~/personal-computing-ecosystem/gnupg \
-         && gpg --faked-system-time "20261123T000000" \
-           --homedir ~/personal-computing-ecosystem/gnupg --batch --passphrase '' \
-           --quick-generate-key "Local Debian Mirror" \
-         && gpg --faked-system-time "20261123T000100" \
-           --homedir ~/personal-computing-ecosystem/gnupg --batch --yes \
-           --output ~/personal-computing-ecosystem/debian-repo/dists/trixie/Release.gpg \
-           --detach-sign ~/personal-computing-ecosystem/debian-repo/dists/trixie/Release \
-         && gpg --faked-system-time "20261123T000100" \
-           --homedir ~/personal-computing-ecosystem/gnupg --batch --yes \
-           --output ~/personal-computing-ecosystem/debian-repo/dists/trixie/InRelease \
-           --clearsign ~/personal-computing-ecosystem/debian-repo/dists/trixie/Release \
-         && gpgconf --homedir ~/personal-computing-ecosystem/gnupg --kill gpg-agent
-       ```
-       - *Faking the system time is done for reproducibility purposes; the specific time
-         is chosen to be approximately a day after the chosen Debian snapshot time.*
-    - *The choice to use the Debian snapshot time of `20261122T022821Z` is due to the
-      fact that this was the first snapshot available on the day after the release of
-      Debian version 13.8.0.*
+      6. Generate a dummy signing key and sign the repository metadata, via the
+         following command.
+         ```sh
+         mkdir --mode=700 ~/personal-computing-ecosystem/gnupg \
+           && gpg --faked-system-time "20261123T000000" \
+             --homedir ~/personal-computing-ecosystem/gnupg --batch --passphrase '' \
+             --quick-generate-key "Local Debian Mirror" \
+           && gpg --faked-system-time "20261123T000100" \
+             --homedir ~/personal-computing-ecosystem/gnupg --batch --yes \
+             --output ~/personal-computing-ecosystem/debian-repo/dists/trixie/Release.gpg \
+             --detach-sign ~/personal-computing-ecosystem/debian-repo/dists/trixie/Release \
+           && gpg --faked-system-time "20261123T000100" \
+             --homedir ~/personal-computing-ecosystem/gnupg --batch --yes \
+             --output ~/personal-computing-ecosystem/debian-repo/dists/trixie/InRelease \
+             --clearsign ~/personal-computing-ecosystem/debian-repo/dists/trixie/Release \
+           && gpgconf --homedir ~/personal-computing-ecosystem/gnupg --kill gpg-agent
+         ```
+         - *Faking the system time is done for reproducibility purposes; the specific
+           time is chosen to be approximately a day after the chosen Debian snapshot
+           time.*
+      - *The choice to use the Debian snapshot time of `20261122T022821Z` is due to the
+        fact that this was the first snapshot available on the day after the release of
+        Debian version 13.8.0.*
 
 ### Installation steps
 
