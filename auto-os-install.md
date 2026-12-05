@@ -59,7 +59,7 @@ hardware and software being used for development are listed below.
    nix build ~/personal-computing-ecosystem/auto-exec-os \
      --extra-experimental-features "nix-command flakes"
    ```
-   - *The disk image will now be located at `~/result/iso/`.*
+   - *The disk image will now be located at `~/result/iso/auto-exec-os.iso`.*
 7. Use the provisioning computer to write the live OS disk image onto the thumb drive.
    1. Open the GNOME Disks application.
    2. Connect the thumb drive and select it inside GNOME Disks.
