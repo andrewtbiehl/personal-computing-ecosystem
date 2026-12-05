@@ -36,33 +36,34 @@ hardware and software being used for development are listed below.
      via an earlier version of this procedure.*
 2. Perform the following steps on the provisioning computer.
    1. Clone this repository to the home directory.
-   2. Connect the thumb drive, run the following command to determine its device
-      identifier, and then disconnect the thumb drive.
-      ```sh
-      lsblk --nodeps --output ID-LINK,SIZE,TRAN
-      ```
-      We hereafter refer to this identifier via the placeholder `<thumb-drive-id>`.
-   3. Connect one compatible Ethernet adapter, run the following command to determine
-      the name assigned to the Ethernet adapter interface, and then disconnect the
-      Ethernet adapter.
-      ```sh
-      ip address show
-      ```
-      We hereafter refer to this name via the placeholder `<interface-name>`.
-   4. Choose a root and initial user password for the target computer. We hereafter
-      refer to these choices via the placeholders `<root-password>` and
-      `<user-password>`, respectively.
-   5. Run the following command to add the thumb drive identifier, adapter interface,
-      and root and initial user passwords to a provisioning environment data file.
-      ```sh
-      cat << 'EOF' > ~/personal-computing-ecosystem/provisioning.env
-      THUMB_DRIVE_ID=<thumb-drive-id>
-      ADAPTER_INTERFACE=<interface-name>
-      ROOT_PASSWORD='<root-password>'
-      USER_PASSWORD='<user-password>'
-      EOF
-      ```
-   6. Build the live OS disk image via the following command.
+   2. Build a provisioning environment data file.
+      1. Connect the thumb drive, run the following command to determine its device
+         identifier, and then disconnect the thumb drive.
+         ```sh
+         lsblk --nodeps --output ID-LINK,SIZE,TRAN
+         ```
+         We hereafter refer to this identifier via the placeholder `<thumb-drive-id>`.
+      2. Connect one compatible Ethernet adapter, run the following command to determine
+         the name assigned to the Ethernet adapter interface, and then disconnect the
+         Ethernet adapter.
+         ```sh
+         ip address show
+         ```
+         We hereafter refer to this name via the placeholder `<interface-name>`.
+      3. Choose a root and initial user password for the target computer. We hereafter
+         refer to these choices via the placeholders `<root-password>` and
+         `<user-password>`, respectively.
+      4. Run the following command to add the thumb drive identifier, adapter interface,
+         and root and initial user passwords to a provisioning environment data file.
+         ```sh
+         cat << 'EOF' > ~/personal-computing-ecosystem/provisioning.env
+         THUMB_DRIVE_ID=<thumb-drive-id>
+         ADAPTER_INTERFACE=<interface-name>
+         ROOT_PASSWORD='<root-password>'
+         USER_PASSWORD='<user-password>'
+         EOF
+         ```
+   3. Build the live OS disk image via the following command.
       ```sh
       nix build ~/personal-computing-ecosystem/auto-exec-os \
           --extra-experimental-features "nix-command flakes" --no-link \
@@ -72,7 +73,7 @@ hardware and software being used for development are listed below.
       ```
       - *The disk image will now be located at
         `~/personal-computing-ecosystem/auto-exec-os.iso`.*
-   7. Write the live OS disk image onto the thumb drive.
+   4. Write the live OS disk image onto the thumb drive.
       1. Connect the thumb drive.
       2. Unmount any auto-mounted partitions on the thumb drive, write the live OS disk
          image to the drive, and then digitally eject the drive, via the following
@@ -85,11 +86,11 @@ hardware and software being used for development are listed below.
            && sudo eject /dev/disk/by-id/"${THUMB_DRIVE_ID:?}")
          ```
       3. Remove the thumb drive.
-   8. Generate a dummy SSH key via the following command.
+   5. Generate a dummy SSH key via the following command.
       ```sh
       ssh-keygen -t ed25519 -N "" -f ~/personal-computing-ecosystem/provisioning-key
       ```
-   9. Set up a local software repository for offline "netboot" installation.
+   6. Set up a local software repository for offline "netboot" installation.
       1. Download the target OS netboot installer kernel and initial ramdisk, as well as
          the Nix compressed archive, via the following command.
          ```sh
