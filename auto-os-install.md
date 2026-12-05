@@ -64,13 +64,21 @@ hardware and software being used for development are listed below.
    - *The disk image will now be located at
      `~/personal-computing-ecosystem/auto-exec-os.iso`.*
 7. Use the provisioning computer to write the live OS disk image onto the thumb drive.
-   1. Open the GNOME Disks application.
-   2. Connect the thumb drive and select it inside GNOME Disks.
-   3. Click "Drive Options" ("&#8942;" icon) and then click "Restore Disk Image...".
-   4. Select the disk image file as the "Image to Restore", click "Start Restoring...",
-      and click "Restore".
-   5. Click "Power off this disk" ("&#9211;" icon).
-   6. Remove the thumb drive.
+   1. Connect the thumb drive to the provisioning computer and run the following
+      command to determine its device identifier.
+      ```sh
+      lsblk --nodeps --output ID-LINK,SIZE,TRAN
+      ```
+      We hereafter refer to this identifier via the placeholder `<thumb-drive-id>`.
+   2. Unmount any auto-mounted partitions on the thumb drive, write the live OS disk
+      image to the drive, and then digitally eject the drive, via the following command.
+      ```sh
+      { sudo umount /dev/disk/by-id/<thumb-drive-id>* 2>/dev/null || true; } \
+        && sudo dd if=$HOME/personal-computing-ecosystem/auto-exec-os.iso \
+          of=/dev/disk/by-id/<thumb-drive-id> bs=4M conv=fsync \
+        && sudo eject /dev/disk/by-id/<thumb-drive-id>
+      ```
+   3. Remove the thumb drive.
 8. Generate a dummy SSH key via the following command.
    ```sh
    ssh-keygen -t ed25519 -N "" -f ~/personal-computing-ecosystem/provisioning-key
