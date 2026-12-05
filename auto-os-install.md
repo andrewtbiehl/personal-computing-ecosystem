@@ -52,8 +52,8 @@ hardware and software being used for development are listed below.
 5. Choose a root and initial user password for the target computer. We hereafter
    refer to these choices via the placeholders `<root-password>` and `<user-password>`,
    respectively.
-6. Run the following command to add the the thumb drive identifier, adapter interface,
-   and root and initial user passwords to a provisioning environment data file.
+6. Run the following command to add the thumb drive identifier, adapter interface, and
+   root and initial user passwords to a provisioning environment data file.
    ```sh
    cat << 'EOF' > ~/personal-computing-ecosystem/provisioning.env
    THUMB_DRIVE_ID=<thumb-drive-id>
