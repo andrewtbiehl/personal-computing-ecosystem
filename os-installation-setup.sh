@@ -1,6 +1,5 @@
-# Attempt to correctly identify the internal drive block device name.
-INTERNAL_DRIVE_DEVICE_NAME=$(lsblk --paths --nodeps --noheadings \
-    --output NAME,TYPE,TRAN | awk '$2 == "disk" && $3 != "usb" {print $1}')
+# Construct the internal drive block device path.
+INTERNAL_DRIVE_DEVICE_NAME="/dev/disk/by-id/${INTERNAL_DRIVE_ID:?}"
 
 # Wipe the identified drive of all filesystems and partition tables, create and
 # format a new EFI System Partition on the drive, download the netboot kernel
@@ -19,10 +18,10 @@ wipefs --all $INTERNAL_DRIVE_DEVICE_NAME \
   && bootctl --esp-path=/mnt/efi install
 
 # Create the default boot entry configuration file.
-cat << 'EOF' > /mnt/efi/loader/entries/default.conf
+cat << EOF > /mnt/efi/loader/entries/default.conf
 linux /linux
 initrd /initrd.gz
-options auto=true priority=critical --- intel_iommu=off
+options auto=true priority=critical partman-auto/disk=$INTERNAL_DRIVE_DEVICE_NAME --- intel_iommu=off
 EOF
 
 # Wait one minute and then restart the computer.

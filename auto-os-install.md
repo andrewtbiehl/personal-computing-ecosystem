@@ -185,6 +185,32 @@ hardware and software being used for development are listed below.
       - *The choice to use the Debian snapshot time of `20261122T022821Z` is due to the
         fact that this was the first snapshot available on the day after the release of
         Debian version 13.8.0.*
+3. Perform the following steps on the (initially powered off) target computer.
+   1. Insert the bootable thumb drive into the computer.
+   2. Press the power button while holding down the `option`/`alt` key to start up the
+      computer and enter the boot manager.
+   3. Select any of the external drive options labeled "EFI Boot" (represented by yellow
+      drive icons).
+      - *All options are functionally identical; if there is more than one, choose the
+        left-most option for consistency.*
+   4. Once the live OS has booted, run the following command to determine the device
+      identifier of the internal drive.
+      ```sh
+      lsblk --nodeps --output ID-LINK,SIZE,TRAN
+      ```
+      We hereafter refer to this identifier via the placeholder `<internal-drive-id>`.
+   5. Power off the computer via the following command.
+      ```sh
+      poweroff
+      ```
+   6. Remove the thumb drive.
+4. On the provisioning computer, run the following command to append the internal drive
+   identifier to the provisioning environment data file.
+   ```sh
+   cat << 'EOF' >> ~/personal-computing-ecosystem/provisioning.env
+   INTERNAL_DRIVE_ID=<internal-drive-id>
+   EOF
+   ```
 
 ### Installation steps
 

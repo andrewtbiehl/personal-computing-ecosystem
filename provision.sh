@@ -41,6 +41,7 @@ until sshpass -p dummy-password ssh -o StrictHostKeyChecking=no \
   2>/dev/null; do sleep 5; done
 sshpass -p dummy-password ssh -o StrictHostKeyChecking=no \
   -o UserKnownHostsFile=/dev/null root@192.168.1.2 \
+  "INTERNAL_DRIVE_ID='$INTERNAL_DRIVE_ID' bash" \
   < ~/personal-computing-ecosystem/os-installation-setup.sh
 until grep --quiet "debian" /tmp/dnsmasq.leases 2>/dev/null; do sleep 5; done
 until ssh -i ~/personal-computing-ecosystem/provisioning-key \
