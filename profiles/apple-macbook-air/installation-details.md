@@ -1,4 +1,4 @@
-# Intel Macbook Air Installation Details
+# Apple Macbook Air Installation Details
 
 ## Resetting the firmware
 

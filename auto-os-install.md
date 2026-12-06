@@ -53,10 +53,19 @@ hardware and software being used for development are listed below.
       3. Choose a root and initial user password for the target computer. We hereafter
          refer to these choices via the placeholders `<root-password>` and
          `<user-password>`, respectively.
-      4. Run the following command to add the thumb drive identifier, adapter interface,
-         and root and initial user passwords to a provisioning environment data file.
+      4. Determine the appropriate profile for the target computer by listing supported
+         computer profiles via the following command.
+         ```sh
+         ls -1 ~/personal-computing-ecosystem/profiles
+         ```
+         We hereafter refer to the determined profile via the placeholder
+         `<target-profile>`.
+      5. Run the following command to add the target computer profile, thumb drive
+         identifier, adapter interface, and root and initial user passwords to a
+         provisioning environment data file.
          ```sh
          cat << 'EOF' > ~/personal-computing-ecosystem/provisioning.env
+         TARGET_PROFILE=<target-profile>
          THUMB_DRIVE_ID=<thumb-drive-id>
          ADAPTER_INTERFACE=<interface-name>
          ROOT_PASSWORD='<root-password>'
@@ -186,8 +195,8 @@ hardware and software being used for development are listed below.
         fact that this was the first snapshot available on the day after the release of
         Debian version 13.8.0.*
 3. Perform the following steps on the (initially powered off) target computer.
-   1. Follow the "Intel Macbook Air Installation Details" documentation to boot the
-      computer from the live OS thumb drive.
+   1. Follow the relevant installation details documentation to boot the computer from
+      the live OS thumb drive.
    2. Once the live OS has booted, run the following command to determine the device
       identifier of the internal drive.
       ```sh
@@ -218,9 +227,8 @@ hardware and software being used for development are listed below.
       ```
       - *Once the full installation has completed, the target computer will shut down.*
 2. Perform the following steps on the (initially powered off) target computer.
-   1. Follow the "Intel Macbook Air Installation Details" documentation to reset the
-      firmware.
+   1. Follow the relevant installation details documentation to reset the firmware.
    2. Connect the target computer to the provisioning computer via the Ethernet cable
       and adapters.
-   3. Follow the "Intel Macbook Air Installation Details" documentation to boot the
-      computer from the live OS thumb drive.
+   3. Follow the relevant installation details documentation to boot the computer from
+      the live OS thumb drive.

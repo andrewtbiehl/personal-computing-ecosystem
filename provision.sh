@@ -1,6 +1,7 @@
 set -e
 
 source ~/personal-computing-ecosystem/provisioning.env
+source "$HOME/personal-computing-ecosystem/profiles/$TARGET_PROFILE/profile.env"
 
 # Assign the static IP address `192.168.1.1` to the Ethernet adapter interface.
 ip address add 192.168.1.1/24 dev "$ADAPTER_INTERFACE"
@@ -42,13 +43,14 @@ until sshpass -p dummy-password ssh -o StrictHostKeyChecking=no \
   2>/dev/null; do sleep 5; done
 sshpass -p dummy-password ssh -o StrictHostKeyChecking=no \
   -o UserKnownHostsFile=/dev/null root@192.168.1.2 \
-  "INTERNAL_DRIVE_ID='$INTERNAL_DRIVE_ID' bash" \
+  "INTERNAL_DRIVE_ID='$INTERNAL_DRIVE_ID' KERNEL_PARAMETERS=$(printf '%q' "$KERNEL_PARAMETERS") bash" \
   < ~/personal-computing-ecosystem/os-installation-setup.sh
 until grep --quiet "debian" /tmp/dnsmasq.leases 2>/dev/null; do sleep 5; done
 until ssh -i ~/personal-computing-ecosystem/provisioning-key \
   -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
   -o ConnectTimeout=5 root@192.168.1.2 true 2>/dev/null; do sleep 5; done
-ROOT_PASSWORD="$ROOT_PASSWORD" USER_PASSWORD="$USER_PASSWORD" ansible-playbook \
+ROOT_PASSWORD="$ROOT_PASSWORD" USER_PASSWORD="$USER_PASSWORD" \
+TARGET_PROFILE="$TARGET_PROFILE" ansible-playbook \
   --inventory 192.168.1.2, --user root \
   --private-key ~/personal-computing-ecosystem/provisioning-key \
   --ssh-common-args='-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null' \

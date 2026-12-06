@@ -1,0 +1,9 @@
+---
+- name: Install additional packages
+  ansible.builtin.apt:
+    name:
+      - task-laptop
+      - linux-headers-amd64
+      - broadcom-sta-dkms
+    state: present
+    allow_unauthenticated: true

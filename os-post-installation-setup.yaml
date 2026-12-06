@@ -22,11 +22,8 @@
           ansible.builtin.apt:
             name:
               - task-gnome-desktop
-              - task-laptop
               - curl
               - git
-              - linux-headers-amd64
-              - broadcom-sta-dkms
               - sshpass
               - ansible-core
             state: present
@@ -65,3 +62,6 @@
           ansible.builtin.file:
             path: /tmp/nix-{{ nix_version }}-x86_64-linux
             state: absent
+
+    - name: Run profile-specific post-installation tasks
+      ansible.builtin.include_tasks: "profiles/{{ lookup('env', 'TARGET_PROFILE') }}/os-post-installation-setup.yaml"
