@@ -186,14 +186,8 @@ hardware and software being used for development are listed below.
         fact that this was the first snapshot available on the day after the release of
         Debian version 13.8.0.*
 3. Perform the following steps on the (initially powered off) target computer.
-   1. Boot the computer from the live OS thumb drive.
-      1. Insert the bootable thumb drive into the computer.
-      2. Press the power button while holding down the `option`/`alt` key to start up
-         the computer and enter the boot manager.
-      3. Select any of the external drive options labeled "EFI Boot" (represented by
-         yellow drive icons).
-         - *All options are functionally identical; if there is more than one, choose
-           the left-most option for consistency.*
+   1. Follow the "Intel Macbook Air Installation Details" documentation to boot the
+      computer from the live OS thumb drive.
    2. Once the live OS has booted, run the following command to determine the device
       identifier of the internal drive.
       ```sh
@@ -224,16 +218,9 @@ hardware and software being used for development are listed below.
       ```
       - *Once the full installation has completed, the target computer will shut down.*
 2. Perform the following steps on the (initially powered off) target computer.
-   1. Reset the firmware.
-      1. Follow [Apple's official directions](https://support.apple.com/en-us/102539) to
-         reset NVRAM and then power off the computer again.
+   1. Follow the "Intel Macbook Air Installation Details" documentation to reset the
+      firmware.
    2. Connect the target computer to the provisioning computer via the Ethernet cable
       and adapters.
-   3. Boot the computer from the live OS thumb drive.
-      1. Insert the bootable thumb drive into the computer.
-      2. Press the power button while holding down the `option`/`alt` key to start up
-         the computer and enter the boot manager.
-      3. Select any of the external drive options labeled "EFI Boot" (represented by
-         yellow drive icons).
-         - *All options are functionally identical; if there is more than one, choose
-           the left-most option for consistency.*
+   3. Follow the "Intel Macbook Air Installation Details" documentation to boot the
+      computer from the live OS thumb drive.
