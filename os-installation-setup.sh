@@ -24,5 +24,9 @@ initrd /initrd.gz
 options auto=true priority=critical interface=auto partman-auto/disk=$INTERNAL_DRIVE_DEVICE_NAME --- $KERNEL_PARAMETERS
 EOF
 
+# Set OS installer as the next boot target.
+efibootmgr \
+  --bootnext "$(efibootmgr | awk '/Linux Boot Manager/ {print substr($1, 5, 4); exit}')"
+
 # Wait one minute and then restart the computer.
 shutdown -r
