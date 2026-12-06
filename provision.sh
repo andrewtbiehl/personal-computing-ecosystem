@@ -1,7 +1,8 @@
 set -e
 
-# Assign the static IP address `192.168.1.1` to the Ethernet adapter interface.
 source ~/personal-computing-ecosystem/provisioning.env
+
+# Assign the static IP address `192.168.1.1` to the Ethernet adapter interface.
 ip address add 192.168.1.1/24 dev "$ADAPTER_INTERFACE"
 ip link set dev "$ADAPTER_INTERFACE" up
 
