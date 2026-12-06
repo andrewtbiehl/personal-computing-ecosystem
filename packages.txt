@@ -4825,3 +4825,4 @@ python3-requests-ntlm
 python3-selinux
 python3-xmltodict
 python3-winrm
+firmware-iwlwifi

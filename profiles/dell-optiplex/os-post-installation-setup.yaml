@@ -1,0 +1,7 @@
+---
+- name: Install additional packages
+  ansible.builtin.apt:
+    name:
+      - firmware-iwlwifi
+    state: present
+    allow_unauthenticated: true

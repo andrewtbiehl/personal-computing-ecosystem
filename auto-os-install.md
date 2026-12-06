@@ -11,9 +11,11 @@ hardware and software being used for development are listed below.
 
 ### Hardware
 
-- One "target" computer and one "provisioning" computer
+- One "target" computer and one "provisioning" computer from the following list
   - (Intel-based) MacBook Air (11-inch, Early 2015)
   - (Intel-based) MacBook Air (11-inch, Mid 2013)
+  - Dell OptiPlex 7060 (Small Form Factor, 2018; Intel UHD Graphics 630, Intel
+    Wireless-AC 9560)
 - Two (2) USB-A to Ethernet adapters
   - *It is possible that some adapter-to-computer/OS pairings are incompatible; some
     "mixing and matching" may prove necessary.*
@@ -134,6 +136,7 @@ hardware and software being used for development are listed below.
                https://snapshot.debian.org/archive/debian/20261122T022821Z/dists/trixie/main/binary-amd64/Packages.gz \
                https://snapshot.debian.org/archive/debian/20261122T022821Z/dists/trixie/main/debian-installer/binary-amd64/Packages.gz \
                https://snapshot.debian.org/archive/debian/20261122T022821Z/dists/trixie/non-free/binary-amd64/Packages.gz \
+               https://snapshot.debian.org/archive/debian/20261122T022821Z/dists/trixie/non-free-firmware/binary-amd64/Packages.gz \
              | zgrep --extended-regexp "^(Package|Filename):" \
              | awk '
                /^Package:/ { pkg=$2 }
