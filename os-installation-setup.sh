@@ -21,7 +21,7 @@ wipefs --all $INTERNAL_DRIVE_DEVICE_NAME \
 cat << EOF > /mnt/efi/loader/entries/default.conf
 linux /linux
 initrd /initrd.gz
-options auto=true priority=critical partman-auto/disk=$INTERNAL_DRIVE_DEVICE_NAME --- $KERNEL_PARAMETERS
+options auto=true priority=critical interface=auto partman-auto/disk=$INTERNAL_DRIVE_DEVICE_NAME --- $KERNEL_PARAMETERS
 EOF
 
 # Wait one minute and then restart the computer.
