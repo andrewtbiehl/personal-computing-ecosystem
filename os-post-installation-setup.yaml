@@ -26,6 +26,10 @@
               - git
               - sshpass
               - ansible-core
+              - qemu-system-x86
+              - libvirt-daemon-system
+              - ovmf
+              - virt-manager
             state: present
             allow_unauthenticated: true
 
@@ -41,6 +45,8 @@
         password: "{{ lookup('env', 'USER_PASSWORD') | password_hash('sha512') }}"
         groups:
           - sudo
+          - libvirt
+          - kvm
         shell: /bin/bash
 
     - name: Check if Nix is installed

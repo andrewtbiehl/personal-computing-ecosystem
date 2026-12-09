@@ -18,6 +18,8 @@
      to "AHCI".
    - Under "Secure Boot" > "Secure Boot Enable", the "Secure Boot Enable" option is
      unchecked.
+   - Under "Virtualization Support" > "Virtualization", the "Enable Intel Virtualization
+     Technology" option is checked.
 7. Select the "Apply" button if any changes were made and then select the "Exit" button.
 8. Wait for the computer to restart and then press and hold the power button to power
    off the computer.
