@@ -39,7 +39,8 @@
         name: andrew
         comment: Andrew
         password: "{{ lookup('env', 'USER_PASSWORD') | password_hash('sha512') }}"
-        groups: sudo
+        groups:
+          - sudo
         shell: /bin/bash
 
     - name: Check if Nix is installed
